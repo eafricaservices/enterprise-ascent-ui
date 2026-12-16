@@ -89,40 +89,59 @@ const sponsors: Sponsor[] = [
   },
 ];
 
+const LogoTile = ({ sponsor, decorative = false }: { sponsor: Sponsor; decorative?: boolean }) => {
+  const logo = (
+    <img
+      src={sponsor.logoPath}
+      alt={decorative ? "" : `${sponsor.name} logo`}
+      title={sponsor.description ?? sponsor.name}
+      className="max-h-8 w-auto max-w-[112px] object-contain transition-transform duration-300 group-hover/tile:scale-105"
+      loading="lazy"
+    />
+  );
+
+  const tileClass =
+    "group/tile flex h-[72px] w-[152px] shrink-0 items-center justify-center rounded-2xl border border-white/[0.06] bg-white/[0.02] px-5 transition-colors duration-300 hover:border-white/15 hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60";
+
+  return sponsor.website ? (
+    <a
+      href={sponsor.website}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={decorative ? undefined : `${sponsor.name} website`}
+      tabIndex={decorative ? -1 : undefined}
+      className={tileClass}
+    >
+      {logo}
+    </a>
+  ) : (
+    <div className={tileClass}>{logo}</div>
+  );
+};
+
 const LogoCloud = () => {
   return (
-    <section className="py-12 bg-background">
+    <section className="relative py-16 bg-background" aria-labelledby="partners-heading">
       <div className="container mx-auto px-4 lg:px-8">
-        <h4 className="text-center font-heading text-lg font-semibold text-muted-foreground">
-          Trusted by Global Partners
-        </h4>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-6 sm:gap-8">
-          {sponsors.map((sponsor) => {
-            const logo = (
-              <img
-                src={sponsor.logoPath}
-                alt={`${sponsor.name} logo`}
-                title={sponsor.description ?? sponsor.name}
-                className="h-8 w-auto max-w-[140px] object-contain opacity-70 transition-opacity hover:opacity-100"
-                loading="lazy"
-              />
-            );
+        <h2
+          id="partners-heading"
+          className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"
+        >
+          Trusted by global partners
+        </h2>
+      </div>
 
-            return sponsor.website ? (
-              <a
-                key={sponsor.name}
-                href={sponsor.website}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${sponsor.name} website`}
-                className="focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-              >
-                {logo}
-              </a>
-            ) : (
-              <div key={sponsor.name}>{logo}</div>
-            );
-          })}
+      {/* Moving row: pauses on hover; reduced-motion users get a static, wrapped grid */}
+      <div className="group/marquee relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)] motion-reduce:[mask-image:none]">
+        <div className="flex w-max animate-marquee gap-4 [animation-duration:60s] group-hover/marquee:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:px-4">
+          {sponsors.map((sponsor) => (
+            <LogoTile key={sponsor.name} sponsor={sponsor} />
+          ))}
+          <div aria-hidden="true" className="flex gap-4 pr-4 motion-reduce:hidden">
+            {sponsors.map((sponsor) => (
+              <LogoTile key={`${sponsor.name}-copy`} sponsor={sponsor} decorative />
+            ))}
+          </div>
         </div>
       </div>
     </section>

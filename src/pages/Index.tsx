@@ -11,6 +11,8 @@ import Impact from "@/components/Impact";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import StarterPackPricing from "@/components/StarterPackPricing";
+import TeamCostCalculator from "@/components/home/TeamCostCalculator";
+import InvestorSection from "@/components/home/InvestorSection";
 
 const Index = () => {
   return (
@@ -21,10 +23,12 @@ const Index = () => {
         <LogoCloud />
         <TwoPathways />
         <WhatWeDo />
+        <TeamCostCalculator />
         <HowItWorks />
         <TalentPool />
         <StarterPackPricing />
         <Testimonials />
+        <InvestorSection />
         <FAQ />
         <Impact />
         <Contact />

@@ -1,37 +1,31 @@
-import { motion, useReducedMotion } from "framer-motion";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { useEffect } from "react";
+
+// TEMPORARY: /jobs shows Clinton's birthday gift page (a Google Apps Script web app)
+// inside a full-screen frame, so the address bar keeps our own domain.
+// To revert, restore the "coming soon" version of this file from git
+// (`git checkout 64183ea -- src/pages/Jobs.tsx`) and un-comment the
+// "Job Listings" item in src/components/Navbar.tsx.
+const JOBS_RESOURCES_URL =
+  "https://script.google.com/macros/s/AKfycbwdWor9_ZHJLC4hSGWa_r87vj9N6S8106T5EMJcbos6UT4RLtDur7A_nmwhBka6_X-5bg/exec";
+
+const PAGE_TITLE = "336 Remote Jobs You Can Apply For From Africa | E-Africa Services";
 
 const JobsPage = () => {
-  const prefersReducedMotion = useReducedMotion();
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = PAGE_TITLE;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
 
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main className="pt-24">
-        <section className="py-20">
-          <div className="container mx-auto px-4 lg:px-8 text-center">
-            <motion.h1
-              initial={prefersReducedMotion ? {} : { opacity: 0, y: 20 }}
-              animate={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
-              className="font-heading text-3xl font-bold text-foreground sm:text-4xl"
-            >
-              Job Listings
-            </motion.h1>
-            <motion.p
-              initial={prefersReducedMotion ? {} : { opacity: 0, y: 20 }}
-              animate={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
-              transition={prefersReducedMotion ? {} : { delay: 0.1 }}
-              className="mt-4 text-base text-muted-foreground"
-            >
-              This page is coming soon. In the meantime, join our talent pool to be considered
-              for upcoming roles.
-            </motion.p>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+    <iframe
+      src={JOBS_RESOURCES_URL}
+      title={PAGE_TITLE}
+      className="fixed inset-0 h-[100dvh] w-full border-0 bg-white"
+      allow="clipboard-write; fullscreen"
+    />
   );
 };
 

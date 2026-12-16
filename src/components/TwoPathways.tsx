@@ -28,9 +28,6 @@ const TwoPathways = () => {
 
   return (
     <section className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/20 pointer-events-none" />
-
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         <motion.div
           variants={containerVariants}

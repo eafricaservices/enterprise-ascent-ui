@@ -25,7 +25,9 @@ const navLinks = [
     children: [
       { label: "Talent Pool", href: "#job-seekers-how-it-works" },
       { label: "How It Works (Applying)", href: "#job-seekers-how-it-works" },
-      { label: "Job Listings", href: "/jobs", isPage: true },
+      // TEMPORARY: hidden while /jobs redirects to Clinton's birthday resources.
+      // Restore this item when src/pages/Jobs.tsx goes back to the job listings page.
+      // { label: "Job Listings", href: "/jobs", isPage: true },
     ],
   },
   { label: "Pricing", href: "/pricing", isPage: true },
