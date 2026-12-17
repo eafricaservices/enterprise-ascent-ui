@@ -115,7 +115,7 @@ const TalentPool = () => {
               { num: "02", text: "Record a short Loom video introduction", desc: "Show us your personality and communication skills" },
               { num: "03", text: "Complete interviews and get matched", desc: "Interview with companies or join our waitlist" },
             ].map((step, i) => (
-              <motion.div
+              <motion.li
                 key={i}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -132,7 +132,7 @@ const TalentPool = () => {
                   <p className="font-semibold text-foreground">{step.text}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{step.desc}</p>
                 </div>
-              </motion.div>
+              </motion.li>
             ))}
           </ol>
         </motion.div>

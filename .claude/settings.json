@@ -10,7 +10,21 @@
       "Bash(grep -n \"\\\\\\\\$\\\\|USD\\\\|per month\\\\|/mo\\\\|price\" src/pages/Pricing.tsx)",
       "Bash(playwright-cli --raw eval \"JSON.stringify\\([...document.querySelectorAll\\('body *'\\)].filter\\(e=>{const r=e.getBoundingClientRect\\(\\); return r.right>window.innerWidth+1 && r.width>0}\\).slice\\(0,12\\).map\\(e=>[e.tagName, \\(e.className&&e.className.baseVal===undefined?e.className:''\\).toString\\(\\).slice\\(0,90\\), Math.round\\(e.getBoundingClientRect\\(\\).right\\)]\\)\\)\")",
       "Bash(playwright-cli --raw eval \"JSON.stringify\\([...document.querySelectorAll\\('body *'\\)].filter\\(e=>{const r=e.getBoundingClientRect\\(\\); if\\(!\\(r.right>window.innerWidth+1&&r.width>0\\)\\) return false; let p=e.parentElement; while\\(p&&p!==document.body\\){const o=getComputedStyle\\(p\\); if\\(o.overflowX!=='visible'\\) return false; p=p.parentElement;} return true;}\\).slice\\(0,8\\).map\\(e=>[e.tagName,\\(typeof e.className==='string'?e.className:'svg'\\).slice\\(0,120\\),Math.round\\(e.getBoundingClientRect\\(\\).right\\), e.closest\\('section'\\)?.id||'']\\)\\)\")",
-      "Bash(playwright-cli --raw eval \"JSON.stringify\\([...document.querySelectorAll\\('#contact form *'\\)].filter\\(e=>e.getBoundingClientRect\\(\\).right>window.innerWidth-16\\).slice\\(0,6\\).map\\(e=>[e.tagName,\\(typeof e.className==='string'?e.className:''\\).slice\\(0,80\\),Math.round\\(e.getBoundingClientRect\\(\\).width\\),Math.round\\(e.scrollWidth\\)]\\)\\)\")"
+      "Bash(playwright-cli --raw eval \"JSON.stringify\\([...document.querySelectorAll\\('#contact form *'\\)].filter\\(e=>e.getBoundingClientRect\\(\\).right>window.innerWidth-16\\).slice\\(0,6\\).map\\(e=>[e.tagName,\\(typeof e.className==='string'?e.className:''\\).slice\\(0,80\\),Math.round\\(e.getBoundingClientRect\\(\\).width\\),Math.round\\(e.scrollWidth\\)]\\)\\)\")",
+      "Bash(git fetch *)",
+      "Bash(render --version)",
+      "mcp__claude_ai_Composio_for_me__COMPOSIO_SEARCH_TOOLS",
+      "mcp__claude_ai_Composio_for_me__COMPOSIO_MANAGE_CONNECTIONS",
+      "mcp__claude_ai_Composio_for_me__COMPOSIO_MULTI_EXECUTE_TOOL",
+      "mcp__claude_ai_Lovable__list_workspaces",
+      "mcp__claude_ai_Lovable__list_projects",
+      "mcp__claude_ai_Lovable__get_database_status",
+      "Bash(dig @8.8.8.8 +short gmxrqablzbhpkxslppot.supabase.co)",
+      "Bash(curl -s -o /dev/null -w 'REST %{http_code}\\\\n' https://gmxrqablzbhpkxslppot.supabase.co/rest/v1/)",
+      "Bash(curl -s -o /dev/null -w 'AUTH health %{http_code}\\\\n' https://gmxrqablzbhpkxslppot.supabase.co/auth/v1/health)",
+      "Bash(sed -i '' 's/<p className=\"mt-3 text-xl font-semibold text-primary\">/<p className=\"mt-3 text-xl font-semibold text-brand-green-light\">/' src/components/StarterPackPricing.tsx)",
+      "Bash(sed -i '' 's/className=\"mt-10 text-center text-xs text-muted-foreground\\\\/70 max-w-xl mx-auto\"/className=\"mt-10 text-center text-xs text-muted-foreground max-w-xl mx-auto\"/' src/components/StarterPackPricing.tsx)",
+      "Bash(sed -i '' 's/<p className=\"text-xs font-semibold tabular-nums text-white\\\\/40\">Step {i + 1}<\\\\/p>/<p className=\"text-xs font-semibold tabular-nums text-white\\\\/60\">Step {i + 1}<\\\\/p>/' src/components/HowItWorks.tsx)"
     ]
   }
 }

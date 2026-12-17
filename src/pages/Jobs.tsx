@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 // TEMPORARY: /jobs shows Clinton's birthday gift page (a Google Apps Script web app)
 // inside a full-screen frame, so the address bar keeps our own domain.
@@ -11,13 +11,12 @@ const JOBS_RESOURCES_URL =
 const PAGE_TITLE = "336 Remote Jobs You Can Apply For From Africa | E-Africa Services";
 
 const JobsPage = () => {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = PAGE_TITLE;
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
+  usePageMeta({
+    title: PAGE_TITLE,
+    description:
+      "A free directory of 336 real, fully remote roles open to applicants in Africa, with direct application links. A birthday gift from E-Africa Services' Cofounder and CEO.",
+    path: "/jobs",
+  });
 
   return (
     <iframe

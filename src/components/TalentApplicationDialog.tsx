@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { supabase, type TablesInsert } from "@/lib/supabase";
+import { trackLead } from "@/lib/analytics";
 import { triggerCvScoring } from "@/lib/cv-scoring";
 
 const PROFESSIONS = [
@@ -170,6 +171,7 @@ const TalentApplicationDialog = ({
         return;
       }
 
+      trackLead("talent_application");
       toast({
         title: "Application submitted!",
         description:

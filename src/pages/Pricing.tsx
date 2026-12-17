@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const fade = {
   hidden: { opacity: 0, y: 24 },
@@ -124,6 +125,12 @@ const countries = [
 
 const PricingPage = () => {
   const navigate = useNavigate();
+  usePageMeta({
+    title: "Pricing: Hire Vetted African Remote Talent | E-Africa Services",
+    description:
+      "Hire vetted African remote professionals from $14/hr. Sourcing, vetting, onboarding, payroll and ongoing support included, from one hire to teams of 1,000+.",
+    path: "/pricing",
+  });
 
   const goToContact = () => navigate("/#contact-form");
 

@@ -1,14 +1,17 @@
 import { createClient } from "@supabase/supabase-js";
 
-// Simple Supabase Edge Function to process admin_notifications and send emails
-// Uses SendGrid HTTP API. Set SENDGRID_API_KEY and SUPABASE_SERVICE_ROLE_KEY via
-// `supabase secrets set` in your project. Optionally set ADMIN_EMAIL to the
-// fallback recipient (defaults to eafrica.ng@gmail.com).
+// Supabase Edge Function: processes pending rows in public.admin_notifications and emails them.
+// Sends through Resend (the same provider as parse-and-score-cv), so the site uses one email service.
+// Secrets (`supabase secrets set` or Studio → Edge Functions → Secrets):
+//   RESEND_API_KEY, SUPABASE_SERVICE_ROLE_KEY, and optionally ADMIN_EMAIL (fallback recipient).
+// The sending domain eafricaservices.com must be verified in Resend (DKIM/SPF records at Hostinger DNS).
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const SENDGRID_API_KEY = Deno.env.get("SENDGRID_API_KEY");
-const ADMIN_EMAIL = Deno.env.get("ADMIN_EMAIL") ?? "eafrica.ng@gmail.com";
+const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+const ADMIN_EMAIL = Deno.env.get("ADMIN_EMAIL") ?? "info@eafricaservices.com";
+const FROM_ADDRESS = "E-Africa Services <no-reply@eafricaservices.com>";
+const REPLY_TO = "info@eafricaservices.com";
 
 if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
   console.error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY env vars");
@@ -19,43 +22,26 @@ const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
 });
 
 async function sendEmail(to: string, subject: string, html: string) {
-  if (!SENDGRID_API_KEY) throw new Error("SENDGRID_API_KEY not set");
+  if (!RESEND_API_KEY) throw new Error("RESEND_API_KEY not set");
 
-  const payload = {
-    personalizations: [
-      {
-        to: [
-          {
-            email: to,
-          },
-        ],
-      },
-    ],
-    from: {
-      email: "no-reply@eafricaservices.com",
-      name: "E-Africa Services",
-    },
-    subject,
-    content: [
-      {
-        type: "text/html",
-        value: html,
-      },
-    ],
-  };
-
-  const res = await fetch("https://api.sendgrid.com/v3/mail/send", {
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${SENDGRID_API_KEY}`,
+      Authorization: `Bearer ${RESEND_API_KEY}`,
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({
+      from: FROM_ADDRESS,
+      to: [to],
+      reply_to: REPLY_TO,
+      subject,
+      html,
+    }),
   });
 
   if (!res.ok) {
     const body = await res.text();
-    throw new Error(`SendGrid API error ${res.status}: ${body}`);
+    throw new Error(`Resend API error ${res.status}: ${body}`);
   }
 
   return true;

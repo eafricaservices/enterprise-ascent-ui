@@ -1,6 +1,6 @@
 # process-notifications (Manual Studio Upload)
 
-This function reads pending rows from `public.admin_notifications`, sends email via SendGrid, and marks each row as `sent` or `failed`.
+This function reads pending rows from `public.admin_notifications`, sends email via Resend, and marks each row as `sent` or `failed`.
 
 ## 1) Create the function in Supabase Studio
 
@@ -16,13 +16,13 @@ This function reads pending rows from `public.admin_notifications`, sends email 
 
 In Supabase Studio, go to **Project Settings** -> **Edge Functions** -> **Secrets** and add:
 
-- `SENDGRID_API_KEY` = your SendGrid API key
+- `RESEND_API_KEY` = your Resend API key (resend.com → API Keys)
 - `SUPABASE_SERVICE_ROLE_KEY` = your Supabase service role key
-- `ADMIN_EMAIL` = `eafrica.ng@gmail.com`
+- `ADMIN_EMAIL` = `info@eafricaservices.com`
 
 Notes:
 - `SUPABASE_URL` is available in Supabase runtime automatically.
-- Your SendGrid sender email must be verified (the function uses `no-reply@eafricaservices.com`).
+- The domain `eafricaservices.com` must be verified in Resend (add the DKIM, SPF and MX records Resend shows to Hostinger DNS). The function sends from `no-reply@eafricaservices.com` with reply-to `info@eafricaservices.com`.
 
 ## 3) Run a quick test
 
@@ -42,5 +42,5 @@ Recommended:
 ## 5) Troubleshooting
 
 - If status becomes `failed`, inspect `metadata.send_error` in `admin_notifications`.
-- If mail is not delivered, verify SendGrid API key permissions and sender/domain verification.
+- If mail is not delivered, check the Resend dashboard (Emails and Domains) for the error and confirm the domain shows as Verified.
 - If no rows are processed, confirm rows are `status = 'pending'`.

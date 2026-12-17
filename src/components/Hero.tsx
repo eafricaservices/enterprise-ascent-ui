@@ -49,6 +49,17 @@ const Hero = () => {
           transition: { duration: 0.8, delay, ease },
         };
 
+  // Headline and intro text are visible from the very first paint (they're the page's
+  // Largest Contentful Paint); they only slide into place, so the page doesn't look slow.
+  const revealText = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { y: 18 },
+          animate: { y: 0 },
+          transition: { duration: 0.8, delay, ease },
+        };
+
   return (
     <section
       id="home"
@@ -81,7 +92,7 @@ const Hero = () => {
             </motion.div>
 
             <motion.h1
-              {...reveal(0.08)}
+              {...revealText(0)}
               className="mt-7 font-heading text-[2.6rem] font-bold leading-[1.02] tracking-[-0.035em] text-white text-balance sm:text-6xl lg:text-[4.25rem]"
             >
               Hire exceptional African talent you can actually{" "}
@@ -109,10 +120,10 @@ const Hero = () => {
               </span>
             </motion.h1>
 
-            <motion.p {...reveal(0.16)} className="mt-7 text-lg font-medium text-white/80 sm:text-xl">
+            <motion.p {...revealText(0.04)} className="mt-7 text-lg font-medium text-white/80 sm:text-xl">
               Finding great people overseas shouldn&apos;t feel like a gamble.
             </motion.p>
-            <motion.p {...reveal(0.22)} className="mt-3 max-w-[58ch] text-base leading-relaxed text-white/55 text-pretty sm:text-[17px]">
+            <motion.p {...revealText(0.08)} className="mt-3 max-w-[58ch] text-base leading-relaxed text-white/55 text-pretty sm:text-[17px]">
               At E-Africa, we help founders and growing teams hire vetted African professionals who
               communicate exceptionally, thrive in remote environments, and consistently deliver
               results—so you can scale your business with confidence.

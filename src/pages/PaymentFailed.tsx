@@ -4,13 +4,15 @@ import { XCircle, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { trackCustomEvent } from "@/lib/analytics";
 
 const PaymentFailed = () => {
   const navigate = useNavigate();
+  usePageMeta({ title: "Payment not completed | E-Africa Services", path: "/payment-failed", noindex: true });
 
   useEffect(() => {
-    const fbq = (window as any).fbq;
-    if (fbq) fbq("trackCustom", "PaymentFailed");
+    trackCustomEvent("PaymentFailed");
   }, []);
 
   return (
@@ -50,10 +52,10 @@ const PaymentFailed = () => {
             <p className="mt-8 text-xs text-muted-foreground">
               Need help? Email{" "}
               <a
-                href="mailto:eafrica.ng@gmail.com"
+                href="mailto:info@eafricaservices.com"
                 className="text-primary hover:underline"
               >
-                eafrica.ng@gmail.com
+                info@eafricaservices.com
               </a>
             </p>
           </div>

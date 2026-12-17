@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import SectionHeading from "./SectionHeading";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/lib/supabase";
+import { trackLead } from "@/lib/analytics";
 
 
 const contactInfo = [
@@ -70,6 +71,7 @@ const Contact = () => {
         return;
       }
 
+      trackLead("contact_form");
       setSubmitted(true);
       setFormData({ name: "", email: "", company_name: "", rc_number: "", subject: "", message: "" });
     } catch (err) {

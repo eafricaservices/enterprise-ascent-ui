@@ -4,6 +4,8 @@ import { CheckCircle2, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { trackEvent } from "@/lib/analytics";
 
 // ── DOWNLOAD LINKS PER TIER ────────────────────────────────────────────────
 // &confirm=t bypasses Google Drive's virus-scan warning page for larger files.
@@ -20,6 +22,7 @@ interface ThankYouState {
 
 const ThankYou = () => {
   const location = useLocation();
+  usePageMeta({ title: "Payment confirmed | E-Africa Services", path: "/thank-you", noindex: true });
   const rawState = location.state as ThankYouState | null;
   const stored = sessionStorage.getItem("thankyou_state");
   const state: ThankYouState | null =
@@ -27,15 +30,14 @@ const ThankYou = () => {
 
   const downloadUrl = DEFAULT_DOWNLOAD;
 
+  // Report the purchase once, when the page first opens
   useEffect(() => {
-    const fbq = (window as any).fbq;
-    if (fbq) {
-      fbq("track", "Purchase", {
-        value: state?.amount ?? 20000,
-        currency: "NGN",
-        content_name: state?.plan ?? "E-Africa Remote Job Starter Pack",
-      });
-    }
+    trackEvent("Purchase", {
+      value: state?.amount ?? 20000,
+      currency: "NGN",
+      content_name: state?.plan ?? "E-Africa Remote Job Starter Pack",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -105,8 +107,8 @@ const ThankYou = () => {
 
             <p className="text-xs text-muted-foreground mb-6">
               Questions? Email{" "}
-              <a href="mailto:eafrica.ng@gmail.com" className="text-primary hover:underline">
-                eafrica.ng@gmail.com
+              <a href="mailto:info@eafricaservices.com" className="text-primary hover:underline">
+                info@eafricaservices.com
               </a>
             </p>
 

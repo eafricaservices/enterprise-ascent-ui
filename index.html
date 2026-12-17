@@ -6,45 +6,84 @@
     <title>E-Africa Services | Africa's Remote Work Infrastructure without Risk</title>
     <meta name="description" content="Hire fully vetted African remote professionals across Customer Success, Sales, IT, AI, Operations, Finance, Healthcare, and more. We recruit, vet, onboard, and manage exceptional talent—so you can scale with confidence. Powered by E-Amplify." />
     <meta name="author" content="E-Africa Services" />
+    <meta name="theme-color" content="#12672A" />
+    <!-- Per-page title, description, canonical and og:url are updated by src/hooks/usePageMeta.ts -->
+    <link rel="canonical" href="https://www.eafricaservices.com/" />
 
     <link rel="icon" type="image/png" href="/eafrica-logo-transparent.png" sizes="192x192" />
     <link rel="icon" type="image/png" href="/eafrica-logo-transparent.png" sizes="32x32" />
     <link rel="shortcut icon" href="/eafrica-logo-transparent.png" />
     <link rel="apple-touch-icon" href="/eafrica-logo-transparent.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <!-- Social sharing -->
+    <meta property="og:site_name" content="E-Africa Services" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.eafricaservices.com/" />
     <meta property="og:title" content="E-Africa Services | Africa's Remote Work Infrastructure without Risk" />
     <meta property="og:description" content="Hire fully vetted African remote professionals across Customer Success, Sales, IT, AI, Operations, Finance, Healthcare, and more. We recruit, vet, onboard, and manage exceptional talent—so you can scale with confidence. Powered by E-Amplify." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://www.hireeafrica.com/eafrica-logo-transparent.png" />
+    <meta property="og:image" content="https://www.eafricaservices.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="E-Africa Services: hire vetted African remote professionals" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@eafricaservices" />
-    <meta name="twitter:image" content="https://www.hireeafrica.com/eafrica-logo-transparent.png" />
+    <meta name="twitter:site" content="@empower__africa" />
+    <meta name="twitter:title" content="E-Africa Services | Africa's Remote Work Infrastructure without Risk" />
+    <meta name="twitter:description" content="Hire fully vetted African remote professionals. We recruit, vet, onboard, and manage exceptional talent—so you can scale with confidence." />
+    <meta name="twitter:image" content="https://www.eafricaservices.com/og-image.png" />
 
-    <!-- Meta Pixel Base Code -->
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.eafricaservices.com/#organization",
+            "name": "E-Africa Services",
+            "legalName": "E-Amplify Services Limited",
+            "url": "https://www.eafricaservices.com/",
+            "logo": "https://www.eafricaservices.com/eafrica-logo-transparent.png",
+            "email": "info@eafricaservices.com",
+            "description": "Talent-as-a-Service company connecting international companies with vetted African remote professionals.",
+            "sameAs": [
+              "https://web.facebook.com/profile.php?id=61562074914381",
+              "https://www.instagram.com/e.africa1",
+              "https://x.com/empower__africa",
+              "https://www.tiktok.com/@e_africa01",
+              "https://youtube.com/@e-africaserices"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.eafricaservices.com/#website",
+            "url": "https://www.eafricaservices.com/",
+            "name": "E-Africa Services",
+            "publisher": { "@id": "https://www.eafricaservices.com/#organization" }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Meta Pixel: the fbq queue exists immediately (so page code can track events),
+         but the 200 KB library only downloads once the page has finished loading. -->
     <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+      var load=function(){t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};
+      var later=function(){'requestIdleCallback' in f?f.requestIdleCallback(load,{timeout:3000}):setTimeout(load,1500)};
+      b.readyState==='complete'?later():f.addEventListener('load',later)}(window,document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '1367317238456680');
       fbq('track', 'PageView');
     </script>
-    <!-- End Meta Pixel Base Code -->
-
-    <!-- Paystack Inline Checkout -->
-    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <!-- Paystack's inline.js is loaded on demand at checkout (src/lib/paystack.ts). -->
   </head>
 
   <body>
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1367317238456680&ev=PageView&noscript=1" /></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

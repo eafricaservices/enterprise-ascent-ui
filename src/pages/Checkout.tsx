@@ -8,6 +8,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
 import PrivacyPolicyModal from "@/components/PrivacyPolicyModal";
+import { loadPaystack } from "@/lib/paystack";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { trackEvent } from "@/lib/analytics";
 
 interface CheckoutState {
   plan: string;
@@ -57,10 +60,18 @@ const Checkout = () => {
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [privacyError, setPrivacyError] = useState("");
   const [policyOpen, setPolicyOpen] = useState(false);
+  usePageMeta({ title: "Checkout | E-Africa Services", path: "/checkout", noindex: true });
 
   useEffect(() => {
     if (!state?.plan) navigate("/#pricing");
   }, [state, navigate]);
+
+  // Start downloading Paystack as soon as the checkout page opens, so it's ready by "Pay"
+  useEffect(() => {
+    loadPaystack().catch(() => {
+      /* retried when the buyer clicks Pay */
+    });
+  }, []);
 
   if (!state?.plan) return null;
 
@@ -88,13 +99,16 @@ const Checkout = () => {
     }
     if (hasError) return;
 
-    const PaystackPop = (window as any).PaystackPop;
-    if (!PaystackPop) {
-      alert("Payment system is still loading. Please wait a moment and try again.");
+    setLoading(true);
+
+    let PaystackPop;
+    try {
+      PaystackPop = await loadPaystack();
+    } catch {
+      setLoading(false);
+      alert("We couldn't load the payment system. Check your connection and try again.");
       return;
     }
-
-    setLoading(true);
 
     // Generate ref before insert so we can use it as the lookup key
     const ref = String(Math.floor(Math.random() * 1_000_000_000) + 1);
@@ -121,14 +135,11 @@ const Checkout = () => {
     }
 
     // Pixel: buyer is entering payment
-    const fbq = (window as any).fbq;
-    if (fbq) {
-      fbq("track", "InitiateCheckout", {
-        value: amount,
-        currency: "NGN",
-        content_name: plan,
-      });
-    }
+    trackEvent("InitiateCheckout", {
+      value: amount,
+      currency: "NGN",
+      content_name: plan,
+    });
 
     // Paystack fires onClose even after a successful payment (when the modal closes).
     // This flag prevents onClose from overriding the thank-you redirect.

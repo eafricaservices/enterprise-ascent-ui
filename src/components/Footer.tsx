@@ -137,8 +137,8 @@ const Footer = () => {
               </div>
               <div>
                 <p className="text-xs uppercase tracking-widest opacity-75 mb-1">Email</p>
-                <a href="mailto:eafrica.ng@gmail.com" className="font-light hover:opacity-100 transition-opacity">
-                  eafrica.ng@gmail.com
+                <a href="mailto:info@eafricaservices.com" className="font-light hover:opacity-100 transition-opacity">
+                  info@eafricaservices.com
                 </a>
               </div>
             </div>

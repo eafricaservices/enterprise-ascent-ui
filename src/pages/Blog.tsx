@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 type BlogPost = {
   id: number;
@@ -83,6 +84,12 @@ const blogPosts: BlogPost[] = [
 const BLOG_UPLOADS_STORAGE_KEY = "blog_uploaded_posts_v1";
 
 const BlogPage = () => {
+  usePageMeta({
+    title: "Blog: Remote Hiring and Career Insights | E-Africa Services",
+    description:
+      "Insights on hiring African remote talent, running distributed teams, leadership, and growing a remote career.",
+    path: "/blog",
+  });
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [uploadedPosts, setUploadedPosts] = useState<BlogPost[]>([]);

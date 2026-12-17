@@ -110,7 +110,7 @@ const StarterPackPricing = () => {
           <h2 className="font-heading text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
             Get More Interviews. Stand Out Globally.
           </h2>
-          <p className="mt-3 text-xl font-semibold text-primary">
+          <p className="mt-3 text-xl font-semibold text-brand-green-light">
             The E-Africa Remote Job Starter Pack
           </p>
           <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
@@ -413,7 +413,7 @@ const StarterPackPricing = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="mt-10 text-center text-xs text-muted-foreground/70 max-w-xl mx-auto"
+          className="mt-10 text-center text-xs text-muted-foreground max-w-xl mx-auto"
         >
           This product does not guarantee employment. Results depend on your experience, effort, and the job market.
         </motion.p>

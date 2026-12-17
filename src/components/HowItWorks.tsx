@@ -37,7 +37,7 @@ const Panel = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="rounded-3xl border border-white/10 bg-[linear-gradient(180deg,hsl(0_0%_10%),hsl(0_0%_6%))] p-6 shadow-[0_40px_100px_-40px_hsl(var(--brand-green)/0.5)] sm:p-8">
     <div className="mb-6 flex items-center justify-between">
       <span className="text-sm font-semibold text-white/90">{label}</span>
-      <span className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] text-white/45">Example</span>
+      <span className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] text-white/60">Example</span>
     </div>
     {children}
   </div>
@@ -61,7 +61,7 @@ const BriefVisual = () => (
           transition={{ duration: 0.5, delay: 0.1 + i * 0.07, ease }}
           className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3"
         >
-          <dt className="text-[11px] uppercase tracking-wider text-white/40">{k}</dt>
+          <dt className="text-[11px] uppercase tracking-wider text-white/60">{k}</dt>
           <dd className="mt-1 text-sm font-medium text-white/90">{v}</dd>
         </motion.div>
       ))}
@@ -96,7 +96,7 @@ const MatchVisual = () => (
                 {Math.round(c.fit * 100)}% fit
               </span>
             </div>
-            <p className="truncate text-xs text-white/45">{c.tag}</p>
+            <p className="truncate text-xs text-white/60">{c.tag}</p>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
               <motion.div
                 className="h-full origin-left rounded-full bg-gradient-to-r from-brand-green to-brand-green-light"
@@ -226,7 +226,7 @@ const HowItWorks = () => {
                         <step.icon className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold tabular-nums text-white/40">Step {i + 1}</p>
+                        <p className="text-xs font-semibold tabular-nums text-white/60">Step {i + 1}</p>
                         <p className={cn("mt-0.5 font-heading text-lg font-bold transition-colors", selected ? "text-white" : "text-white/60")}>
                           {step.title}
                         </p>

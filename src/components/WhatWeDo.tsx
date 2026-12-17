@@ -95,7 +95,7 @@ const CoverageVisual = () => {
           </div>
         ))}
       </div>
-      <div className="mt-3 flex justify-between pl-[108px] text-[10px] tabular-nums text-white/30">
+      <div className="mt-3 flex justify-between pl-[108px] text-[10px] tabular-nums text-white/55">
         <span>00</span>
         <span>06</span>
         <span>12</span>

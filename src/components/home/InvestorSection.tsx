@@ -114,7 +114,7 @@ const InvestorSection = () => {
                   any region.
                 </p>
               </div>
-              <p className="mt-8 text-xs text-white/35">Source: UN World Population Prospects</p>
+              <p className="mt-8 text-xs text-white/55">Source: UN World Population Prospects</p>
             </SpotlightCard>
           </motion.div>
 
